@@ -1,0 +1,270 @@
+/* reset box model + smooth fonts */
+* { box-sizing: border-box; }
+html, body, #__next { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background: #f4f6f8;
+}
+
+/* wrapper that centers the container */
+.auth-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  min-height: 100vh;
+}
+
+/* MAIN CONTAINER (HEIGHT CONTROL HERE) */
+.container {
+  width: 800px;
+  height: 450px;       /* you can change this height */
+  max-width: calc(100% - 40px);
+  background: #fff;
+  border-radius: 25px;
+  box-shadow: 0 20px 40px rgba(9, 30, 63, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+/* FORM CONTAINER */
+.form-container {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  transition: transform 0.6s ease-in-out, opacity 0.6s ease-in-out;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 40px;
+}
+
+/* INNER BOX */
+.form-box {
+  width: 100%;
+  max-width: 360px;
+}
+
+/* TEXT STYLES */
+.form-box h1 {
+  margin: 0 0 10px;
+  font-size: 28px;
+  letter-spacing: 0.5px;
+}
+
+.muted {
+  color: #6b7280;
+  margin-bottom: 18px;
+}
+
+/* INPUTS */
+.form-box input {
+  width: 100%;
+  padding: 12px 14px;
+  margin: 10px 0;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  font-size: 14px;
+}
+
+/* ROLE BUTTONS */
+.role-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 15px 0 20px;
+}
+
+.role-btn {
+  flex: 1;
+  min-width: 45%;
+  padding: 12px;
+  background: #f1f1f1;
+  border-radius: 8px;
+  border: 1px solid #d8d8d8;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.role-btn:hover {
+  background: #16789e;
+  color: white;
+}
+
+/* BUTTONS */
+.btn {
+  width: 100%;
+  background: #036e11;
+  color: #fff;
+  padding: 12px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  margin-top: 14px;
+  font-weight: 600;
+}
+
+.ghost {
+  background: transparent;
+  border: 2px solid #fff;
+  color: #fff;
+  padding: 12px 28px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+/* INITIAL POSITION */
+.sign-in-container {
+  left: 0;
+  z-index: 2;
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.sign-up-container {
+  left: 0;
+  z-index: 1;
+  opacity: 0;
+  transform: translateX(0);
+}
+
+/* OVERLAY */
+.overlay-container {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  transition: transform 0.6s ease-in-out;
+  z-index: 100;
+}
+
+.overlay {
+  background: linear-gradient(90deg, #47067c 0%, #ad1d41 100%);
+  width: 200%;
+  height: 100%;
+  position: absolute;
+  left: -100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.6s ease-in-out;
+  color: #fff;
+}
+
+/* OVERLAY PANELS */
+.overlay-panel {
+  width: 50%;
+  padding: 40px;
+  text-align: center;
+}
+
+.overlay-panel h1 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.overlay-panel p {
+  max-width: 320px;
+  margin-bottom: 18px;
+  color: rgba(255,255,255,0.95);
+}
+
+/* ACTIVE MODE */
+.container.right-panel-active .sign-up-container {
+  transform: translateX(100%);
+  opacity: 1;
+  z-index: 5;
+}
+
+.container.right-panel-active .sign-in-container {
+  transform: translateX(100%);
+  opacity: 0;
+}
+
+.container.right-panel-active .overlay-container {
+  transform: translateX(-100%);
+}
+
+.container.right-panel-active .overlay {
+  transform: translateX(50%);
+}
+
+/* RESPONSIVE */
+@media (max-width: 880px) {
+  .container {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+  }
+
+  .form-container,
+  .overlay-container,
+  .overlay,
+  .overlay-panel {
+    position: relative;
+    width: 100%;
+    left: 0;
+    transform: none;
+    height: auto;
+  }
+
+  .overlay {
+    display: none;
+  }
+
+  .sign-up-container {
+    opacity: 1;
+    z-index: 2;
+  }
+
+  .form-box {
+    padding: 30px 10px;
+  }
+}
+
+.role-btn.active-role {
+  background-color: #0ea88c;
+  color: white;
+  border-color: #0ea88c;
+}
+.selected-role-title {
+  margin-bottom: 15px;
+  font-size: 20px;
+  font-weight: bold;
+  color: #16a085;
+  text-align: center;
+}
+
+.small-back {
+  margin-top: 10px;
+  background: none !important;
+  color: #16a085 !important;
+  box-shadow: none !important;
+}
+.forgot-password {
+  margin-top: 10px;
+}
+
+.forgot-link {
+  color: #555;
+  font-size: 14px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.forgot-link:hover {
+  color: #000;
+}
+.success-msg {
+  color: green;
+  font-size: 14px;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
