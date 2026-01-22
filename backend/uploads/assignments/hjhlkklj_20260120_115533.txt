@@ -1,0 +1,10 @@
+INVOICE INV-FEE-003
+Date: Jan 20, 2026
+Fee Type: Exam Fee
+Description: Final Term Exams
+Amount Paid: 2,000
+Status: Paid
+Student ID: S004
+
+----------------------------------------
+Thank you for your payment!
